@@ -5,9 +5,13 @@ function greet (name, greeting = "Hello"){
 greet("Ahmed","Hey")
 greet("Ahmed")
 /////////////////////////////////////////////////////
- function copyObject(obj){
-    const newObj = {...obj,copied: true}
+ function deepCopyObject(obj){
+    const newObj = structuredClone(obj)
+    newObj.copied=true
     return newObj 
+}
+function shallowCopyObject (obj){
+  return newObj = {...obj,copied:true}
 }
 
 const student = {
@@ -16,9 +20,11 @@ const student = {
     status: "single"
 }
 
-const student2 = copyObject(student)
+const student2 = deepCopyObject(student)
+const student3 = shallowCopyObject(student)
 
 console.log(student2)
+console.log(student3)
 
 /////////////////////////////////////////
 
